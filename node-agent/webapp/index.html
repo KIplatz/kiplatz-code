@@ -2301,7 +2301,7 @@ window.addEventListener("unhandledrejection", (e) => __fehlerZeigen(String(e.rea
   }
   function standHtml(s) {
     if (!s || !s.nachgeschaut) return "";
-    const woher = s.aus_gedaechtnis ? "vorhin schon nachgeschaut" : "jetzt nachgeschaut";
+    const woher = s.aus_speicher ? "aus dem Antwort-Speicher der Community" : s.aus_gedaechtnis ? "vorhin schon nachgeschaut" : "jetzt nachgeschaut";
     return `<div class="stand">Stand: nachgeschaut am ${esc(wann(s.nachgeschaut))} (${woher}${s.gilt_bis ? `, gilt bis ${esc(wann(s.gilt_bis))}` : ""}).</div>`;
   }
   const URTEIL = { stimmt: "stimmt", stimmt_nicht: "stimmt nicht", unsicher: "unsicher" };

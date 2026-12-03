@@ -120,6 +120,13 @@ app_web.Api.__init__ = _api_init_test
 
 
 @pytest.fixture(autouse=True)
+def _robots_merker_leer():
+    import wissen
+    wissen._robots.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _programme_herunterfahren():
     _PROGRAMME.clear()
     yield

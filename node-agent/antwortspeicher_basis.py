@@ -166,6 +166,17 @@ def lieferschein_fuer_speicher(lieferschein) -> dict:
     return out
 
 
+def speicher_vermerk(lieferschein, *, angelegt, von, kennung) -> dict:
+    ls = dict(lieferschein) if isinstance(lieferschein, dict) else {}
+    a = float(angelegt or 0)
+    ls["aus_speicher"] = {"erarbeitet": time.strftime("%Y-%m-%d", time.localtime(a)) if a else "", "von": str(von or "")[:80]}
+    ls["speicher_id"] = str(kennung or "")
+    ls["dauer_s"] = 0.0
+    if isinstance(ls.get("stand"), dict):
+        ls["stand"] = {**ls["stand"], "aus_gedaechtnis": True, "aus_speicher": True}
+    return ls
+
+
 def lieferschein_ohne_fremdtext(lieferschein) -> dict:
     ls = dict(lieferschein) if isinstance(lieferschein, dict) else {}
     if isinstance(ls.get("quellen_liste"), list):
@@ -328,6 +339,7 @@ ERNEUERT: tuple[tuple[str, frozenset, str], ...] = (
     ("2026-11-24h", frozenset(), "Keine Wikipedia-Kopie mehr auf den Geräten; keine Antwort las darin, nichts zu verwerfen"),
     ("2026-11-24i", frozenset(), "Nur die Vorab-Liste am Dienst (veraltete Entwürfe gehen weg); am Antwortweg ändert sich nichts, nichts zu verwerfen"),
     ("2026-11-24j", frozenset(), "Nur der Neustart nach dem Update und ein Meldetext; am Antwortweg ändert sich nichts, nichts zu verwerfen"),
+    ("2026-12-03a", frozenset(), "Nur der Vermerk „aus dem Antwort-Speicher“ unter einer gespeicherten Antwort; der Text bleibt, nichts zu verwerfen"),
 )
 
 _EN_WORT = frozenset("the is are was were and of in to with for which who that this from by on it its has have".split())

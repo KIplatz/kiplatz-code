@@ -2561,10 +2561,7 @@ class Api:
             return None
         if not antwortspeicher_basis.ausliefern_ok(e.get("lieferschein"), e.get("text")):
             return None
-        ls = dict(e["lieferschein"])
-        ls["aus_speicher"] = {"erarbeitet": time.strftime("%Y-%m-%d", time.localtime(e["angelegt"])) if e["angelegt"] else "", "von": e["von"]}
-        ls["speicher_id"] = e["kennung"]
-        ls["dauer_s"] = 0.0
+        ls = antwortspeicher_basis.speicher_vermerk(e["lieferschein"], angelegt=e["angelegt"], von=e["von"], kennung=e["kennung"])
         ls["quellen"] = (str(ls.get("quellen") or "").rstrip() + " " + (
             "Diese Antwort hat ein PC der Community schon einmal geprüft erarbeitet; sie kam fertig aus dem Antwort-Speicher, aus der Kopie "
             "auf dem PC, der geantwortet hat." if fuer_andere else
