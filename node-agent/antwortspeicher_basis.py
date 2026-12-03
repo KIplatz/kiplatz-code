@@ -340,6 +340,7 @@ ERNEUERT: tuple[tuple[str, frozenset, str], ...] = (
     ("2026-11-24i", frozenset(), "Nur die Vorab-Liste am Dienst (veraltete Entwürfe gehen weg); am Antwortweg ändert sich nichts, nichts zu verwerfen"),
     ("2026-11-24j", frozenset(), "Nur der Neustart nach dem Update und ein Meldetext; am Antwortweg ändert sich nichts, nichts zu verwerfen"),
     ("2026-12-03a", frozenset(), "Nur der Vermerk „aus dem Antwort-Speicher“ unter einer gespeicherten Antwort; der Text bleibt, nichts zu verwerfen"),
+    ("2026-12-03b", frozenset(), "Nur die Bauwerkzeuge der Handy-App (sichere Paketversionen); am Antwortweg ändert sich nichts, nichts zu verwerfen"),
 )
 
 _EN_WORT = frozenset("the is are was were and of in to with for which who that this from by on it its has have".split())

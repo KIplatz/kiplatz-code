@@ -30,7 +30,9 @@
     "xcode": {
       "uuid": "11.1.1"
     },
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.7",
+    "minimatch": "11.0.10",
+    "tar": "8.1.2",
+    "cross-spawn": "7.1.2"
   }
 }

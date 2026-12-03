@@ -14,6 +14,9 @@ NEUERUNGEN: dict[str, list[str]] = {
     "2026-10-25p": [
         "Schickst du deine Frage ab, während die App ein Foto noch liest, geht sie jetzt von selbst los, sobald das Foto gelesen ist. Fotos liest die App deutlich schneller, und was dabei passiert, steht direkt über dem Eingabefeld. Steht auf einem Foto kein Text, sagt sie dir das nach wenigen Sekunden.",
     ],
+    "2026-12-03b": [
+        "Die Werkzeuge, mit denen die KIplatz-App gebaut wird, sind auf sichere Versionen gehoben. GitHub hatte 22 Sicherheitswarnungen dazu gemeldet; am Programm selbst ändert sich nichts.",
+    ],
     "2026-12-03a": [
         "Unter einer Antwort, die fertig aus dem Antwort-Speicher der Community kommt, steht jetzt „aus dem Antwort-Speicher der Community“. Vorher stand dort „jetzt nachgeschaut“, obwohl diesmal nichts nachgeschaut wurde.",
     ],
@@ -1517,6 +1520,7 @@ ZURUECKGEHALTEN: dict[str, list[str]] = {
 KURZ_JE_TAG: dict[str, list[str]] = {
     "2026-12-03": [
         "Kommt eine Antwort fertig aus dem Antwort-Speicher, steht das jetzt auch darunter",
+        "Die Bauwerkzeuge der App haben sichere Versionen, 22 Sicherheitswarnungen sind behoben",
     ],
     "2026-11-24": [
         "Wann ein Bus oder Zug ankommt, rechnet KIplatz aus Abfahrt und Fahrzeit selbst",
